@@ -4,7 +4,7 @@ import query from '@salesforce/apex/SalesInteractionController.timeline';
 
 jest.mock('@salesforce/apex/SalesInteractionController.timeline', () => {
     const { createApexTestWireAdapter } = require('@salesforce/sfdx-lwc-jest');
-    return { default: createApexTestWireAdapter(jest.fn()) };
+    return { __esModule: true, default: createApexTestWireAdapter(jest.fn()) };
 }, {virtual:true});
 
 function mount() {

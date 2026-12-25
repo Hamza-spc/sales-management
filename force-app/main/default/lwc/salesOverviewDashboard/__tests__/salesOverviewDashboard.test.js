@@ -4,7 +4,7 @@ import query from '@salesforce/apex/SalesDashboardController.overview';
 
 jest.mock('@salesforce/apex/SalesDashboardController.overview', () => {
     const { createApexTestWireAdapter } = require('@salesforce/sfdx-lwc-jest');
-    return { default: createApexTestWireAdapter(jest.fn()) };
+    return { __esModule: true, default: createApexTestWireAdapter(jest.fn()) };
 }, {virtual:true});
 
 function mount() {

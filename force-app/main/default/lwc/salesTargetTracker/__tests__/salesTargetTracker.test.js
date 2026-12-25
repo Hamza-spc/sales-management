@@ -4,7 +4,7 @@ import query from '@salesforce/apex/SalesTargetService.current';
 
 jest.mock('@salesforce/apex/SalesTargetService.current', () => {
     const { createApexTestWireAdapter } = require('@salesforce/sfdx-lwc-jest');
-    return { default: createApexTestWireAdapter(jest.fn()) };
+    return { __esModule: true, default: createApexTestWireAdapter(jest.fn()) };
 }, {virtual:true});
 
 function mount() {

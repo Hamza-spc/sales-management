@@ -5,5 +5,5 @@
     <columns>PRODUCT2.PRODUCT_CODE</columns>
     <columns>PRODUCT2.IS_ACTIVE</columns>
     <filterScope>Everything</filterScope>
-    <label>CRM Product2s</label>
+    <label>CRM Products</label>
 </ListView>

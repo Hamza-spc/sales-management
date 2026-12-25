@@ -43,9 +43,9 @@ private class LeadLifecycleTest {
         row.Decision_Maker__c=true;
         row.Estimated_Budget__c=10000;
         update row;
-        LeadScoringService.Result result=LeadScoringService.explain(row.Id);
-        System.assertEquals(7,result.criteria.size());
-        System.assertEquals('Hot',result.level);
+        Map<String,Object> result=LeadScoringService.explain(row.Id);
+        System.assertEquals(7,((List<String>)result.get('criteria')).size());
+        System.assertEquals('Hot',result.get('level'));
         List<Task> actions=[SELECT Priority,ActivityDate,OwnerId FROM Task WHERE WhoId=:row.Id];
         System.assertEquals(1,actions.size());
         System.assertEquals('High',actions[0].Priority);

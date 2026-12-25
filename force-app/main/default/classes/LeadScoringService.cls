@@ -47,12 +47,15 @@ public with sharing class LeadScoringService {
     }
 
     @AuraEnabled(cacheable=true)
-    public static Result explain(Id recordId) {
+    public static Map<String, Object> explain(Id recordId) {
         Lead prospect = [
             SELECT Email, Phone, Company, Estimated_Budget__c, Purchase_Timeframe__c,
                    Decision_Maker__c, Last_Contact_Date__c
             FROM Lead WHERE Id = :recordId WITH USER_MODE
         ];
-        return evaluate(prospect);
+        Result result = evaluate(prospect);
+        return new Map<String, Object>{
+            'score' => result.score, 'level' => result.level, 'criteria' => result.criteria
+        };
     }
 }

@@ -62,13 +62,16 @@ These steps are pending. They depend on the actual profiles, users, licenses and
 
 ```sh
 npm run seed
+node scripts/dev.mjs verify
 sf apex run test --target-org sales-crm --test-level RunLocalTests --code-coverage --result-format human --wait 30
 sf org open --target-org sales-crm
 ```
 
 The seed uses the current admin as seller for opportunities and targets. It activates the Standard Price Book when needed. In a new lab expect 50 leads, 20 accounts, 35 contacts, 40 deals and lines, 10 products and prices, 40 tasks, 20 meetings, 20 interactions, one campaign, 50 memberships and four monthly targets. Automation generates additional tasks. Sales data uses reserved names, example.invalid addresses and fictional companies.
 
-Run again serially. The script inserts missing keyed rows, preserves existing edits and skips previously seeded activity subjects. A new month can add a new target period. It does not replace deleted lines on already seeded opportunities, undo a conversion or reset stale statuses. Avoid reusing the reserved prefix. Do not delete unrelated records. Use a fresh scratch org for a clean reset.
+Run the read-only verification before editing seeded fixtures. It expects the original score distribution, a single open call per Hot lead, all seven stages and priced deals. Wait for TargetSnapshot to finish before reading native reports.
+
+Run the seed again serially. The script inserts missing keyed rows, preserves existing edits and skips previously seeded activity subjects. A new month can add a new target period. It does not replace deleted lines on already seeded opportunities, undo a conversion or reset stale statuses. Avoid reusing the reserved prefix. Do not delete unrelated records. Use a fresh scratch org for a clean reset.
 
 ## 5. Troubleshooting and continuous integration
 

@@ -3,7 +3,7 @@ import {getObjectInfo,getPicklistValues} from 'lightning/uiObjectInfoApi';
 import pipeline from '@salesforce/apex/SalesDashboardController.pipeline';
 import Board from 'c/salesPipelineBoard';
 
-jest.mock('@salesforce/apex/SalesDashboardController.pipeline', () => ({default:jest.fn()}), {virtual:true});
+jest.mock('@salesforce/apex/SalesDashboardController.pipeline', () => ({__esModule:true, default:jest.fn()}), {virtual:true});
 
 afterEach(() => {
     while (document.body.firstChild) document.body.removeChild(document.body.firstChild);

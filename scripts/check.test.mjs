@@ -68,6 +68,34 @@ test('Sales Path follows OpportunityStage order with probabilities', () => {
     assert.deepEqual(match(stages, /<probability>(\d+)/g).map(Number), [10,20,40,60,80,100,0]);
 });
 
+test('app overrides, custom tabs and Lightning components resolve', () => {
+    const app = read('applications/CRM_Intelligent.app-meta.xml');
+    for (const name of match(app, /<content>([^<]+)/g)) {
+        assert.ok(all.includes('flexipages/' + name + '.flexipage-meta.xml'), name);
+    }
+    for (const name of match(app, /<tabs>([^<]+)/g).filter(n => !n.startsWith('standard-'))) {
+        assert.ok(all.includes('tabs/' + name + '.tab-meta.xml'), name);
+    }
+    for (const file of all.filter(n => n.endsWith('.flexipage-meta.xml'))) {
+        for (const bundle of match(read(file), /<componentName>c:([^<]+)/g)) {
+            assert.ok(all.includes('lwc/' + bundle + '/' + bundle + '.js-meta.xml'), bundle);
+        }
+    }
+});
+
+test('permission sets reference existing custom fields and classes', () => {
+    for (const file of all.filter(n => n.endsWith('.permissionset-meta.xml'))) {
+        const xml = read(file);
+        for (const field of match(xml, /<field>([^<]+)/g)) {
+            const [obj, name] = field.split('.');
+            assert.ok(all.includes('objects/' + obj + '/fields/' + name + '.field-meta.xml'), field);
+        }
+        for (const name of match(xml, /<apexClass>([^<]+)/g)) {
+            assert.ok(all.includes('classes/' + name + '.cls'), name);
+        }
+    }
+});
+
 const rows = [
     { Id: '1', StageName:'Proposal', Name:'Sprint', Account:{Name:'Cobalt Finch'}, Risk_Level__c:'High', OwnerId:'a' },
     { Id: '2', StageName:'Other', Name:'Onboarding', OwnerId:'b' }

@@ -2,8 +2,8 @@ import { spawnSync } from 'node:child_process';
 
 const action = process.argv[2];
 const alias = 'sales-crm';
-if (!['deploy', 'validate', 'seed', 'test', 'open'].includes(action)) {
-    throw new Error('Use deploy, validate, seed, test or open.');
+if (!['deploy', 'validate', 'seed', 'verify', 'test', 'open'].includes(action)) {
+    throw new Error('Use deploy, validate, seed, verify, test or open.');
 }
 
 // The Windows CLI ships as sf.cmd. All arguments below are fixed by this script.
@@ -34,5 +34,6 @@ if (action === 'deploy') {
     sf(['apex','run','--file','scripts/schedule.apex']);
 }
 if (action === 'seed') sf(['apex','run','--file','data/seed.apex']);
+if (action === 'verify') sf(['apex','run','--file','scripts/verify.apex']);
 if (action === 'test') sf(['apex','run','test','--test-level','RunLocalTests','--code-coverage','--result-format','human','--wait','30']);
 if (action === 'open') sf(['org','open']);
