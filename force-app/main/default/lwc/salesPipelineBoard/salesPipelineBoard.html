@@ -3,7 +3,7 @@
     <lightning-button-icon slot="actions" icon-name="utility:refresh" alternative-text="Refresh" onclick={refresh}></lightning-button-icon>
     <c-sales-state error={error} loading={loading}>
         <div class="filters">
-            <lightning-input type="search" label="Search loaded opportunities and accounts" onchange={searchChanged}></lightning-input>
+            <lightning-input type="search" label="Search loaded opportunities and accounts" value={search} onchange={searchChanged}></lightning-input>
             <lightning-input type="checkbox" label="My deals" onchange={ownerChanged} checked={mine}></lightning-input>
             <lightning-input type="checkbox" label="High risk" onchange={riskChanged} checked={high}></lightning-input>
         </div>

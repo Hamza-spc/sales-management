@@ -123,8 +123,8 @@
         <members>CRM_Opportunity</members>
         <members>CRM_Pipeline</members>
         <members>CRM_Product2</members>
-        <members>CRM_Sales_Interaction__c</members>
-        <members>CRM_Sales_Target__c</members>
+        <members>CRM_Sales_Interaction</members>
+        <members>CRM_Sales_Target</members>
         <name>FlexiPage</name>
     </types>
     <types>

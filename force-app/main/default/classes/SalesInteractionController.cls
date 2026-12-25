@@ -18,10 +18,16 @@ public with sharing class SalesInteractionController {
                 WITH USER_MODE ORDER BY StartDateTime DESC LIMIT 50]);
         }
         if (kind != Lead.SObjectType) {
+            Id accountId = kind == Account.SObjectType ? recordId : null;
+            Id contactId = kind == Contact.SObjectType ? recordId : null;
+            Id dealId = kind == Opportunity.SObjectType ? recordId : null;
             result.put('interactions', [
                 SELECT Id, Interaction_Type__c, Interaction_Date__c, Outcome__c, Next_Action__c
-                FROM Sales_Interaction__c WHERE Account__c = :recordId OR Contact__c = :recordId
-                OR Opportunity__c = :recordId WITH USER_MODE ORDER BY Interaction_Date__c DESC LIMIT 50
+                FROM Sales_Interaction__c
+                WHERE (Account__c != null AND Account__c = :accountId)
+                   OR (Contact__c != null AND Contact__c = :contactId)
+                   OR (Opportunity__c != null AND Opportunity__c = :dealId)
+                WITH USER_MODE ORDER BY Interaction_Date__c DESC LIMIT 50
             ]);
         }
         return result;

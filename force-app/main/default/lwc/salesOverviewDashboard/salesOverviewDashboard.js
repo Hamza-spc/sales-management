@@ -3,7 +3,7 @@ import { refreshApex } from '@salesforce/apex';
 import query from '@salesforce/apex/SalesDashboardController.overview';
 
 export default class SalesOverviewDashboard extends LightningElement {
-    
+
     @wire(query) result;
 
     get error() { return this.result.error; }

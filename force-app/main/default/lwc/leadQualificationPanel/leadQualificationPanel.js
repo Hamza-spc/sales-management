@@ -12,7 +12,16 @@ const FIELDS = ['Lead.Company','Lead.Name','Lead.Status','Lead.Qualified__c','Le
 export default class LeadQualificationPanel extends NavigationMixin(LightningElement) {
     @api recordId;
     guiding = false;
-    @wire(getRecord, { recordId: '$recordId', fields: FIELDS }) lead;
+    lead = {};
+    @wire(getRecord, { recordId: '$recordId', fields: FIELDS })
+    receiveLead(result) {
+        const previous = this.lead.data;
+        this.lead = result;
+        if (previous && previous.id === result.data?.id
+            && previous.fields.LastModifiedDate.value !== result.data.fields.LastModifiedDate.value) {
+            this.refresh();
+        }
+    }
     @wire(explain, { recordId: '$recordId' }) evaluation;
 
     get error() { return this.lead.error || this.evaluation.error; }
@@ -35,7 +44,7 @@ export default class LeadQualificationPanel extends NavigationMixin(LightningEle
     guide() { this.guiding = true; }
     cancel() { this.guiding = false; }
     async statusChange(event) {
-        if (event.detail.status === 'FINISHED') {
+        if (event.detail.status === 'FINISHED' || event.detail.status === 'FINISHED_SCREEN') {
             this.cancel();
             await notifyRecordUpdateAvailable([{ recordId: this.recordId }]);
             await this.refresh();

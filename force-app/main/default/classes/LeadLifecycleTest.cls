@@ -54,6 +54,17 @@ private class LeadLifecycleTest {
         System.assertEquals(1,SalesInteractionController.timeline(row.Id).get('tasks').size());
     }
 
+    @IsTest static void hotImportAndScheduling() {
+        List<Lead> rows=new List<Lead>();
+        for(Integer i=0;i<50;i++) rows.add(TestDataFactory.prospect(i));
+        insert rows;
+        System.assertEquals(50,[SELECT COUNT() FROM Task WHERE Subject='CRM | Contact hot lead']);
+        Test.startTest();
+        Id jobId=System.schedule('CRM test job','0 0 2 * * ?',new LeadScoreRefresh());
+        System.assertNotEquals(null,jobId);
+        Test.stopTest();
+    }
+
     @IsTest static void validateQualificationAndBudget() {
         Lead missing=new Lead(LastName='Missing',Company='Incomplete',Qualified__c=true);
         Lead negative=TestDataFactory.prospect(3);

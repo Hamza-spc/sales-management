@@ -101,6 +101,10 @@ private with sharing class CommercialTest {
         Map<String,List<SObject>> activity=SalesInteractionController.timeline(deal.Id);
         System.assertEquals(1,activity.get('events').size());
         System.assertEquals(1,activity.get('interactions').size());
+        System.assertEquals(1,SalesInteractionController.timeline(accountId).get('interactions').size());
+        Account other=new Account(Name='No associated activity');
+        insert other;
+        System.assert(SalesInteractionController.timeline(other.Id).get('interactions').isEmpty());
     }
 
     @IsTest static void deniedAccess() {

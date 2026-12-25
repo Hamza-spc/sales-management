@@ -9,7 +9,7 @@ jest.mock('@salesforce/apex/SalesTargetService.current', () => {
 
 function mount() {
     const el = createElement('c-sales-target-tracker', { is: SalesTargetTracker });
-    
+
     document.body.appendChild(el);
     return el;
 }

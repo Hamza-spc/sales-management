@@ -9,7 +9,7 @@ jest.mock('@salesforce/apex/SalesDashboardController.overview', () => {
 
 function mount() {
     const el = createElement('c-sales-overview-dashboard', { is: SalesOverviewDashboard });
-    
+
     document.body.appendChild(el);
     return el;
 }

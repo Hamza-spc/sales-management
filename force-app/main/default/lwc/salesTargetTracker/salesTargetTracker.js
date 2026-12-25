@@ -3,7 +3,7 @@ import { refreshApex } from '@salesforce/apex';
 import query from '@salesforce/apex/SalesTargetService.current';
 
 export default class SalesTargetTracker extends LightningElement {
-    
+
     @wire(query) result;
 
     get error() { return this.result.error; }

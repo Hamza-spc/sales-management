@@ -51,14 +51,14 @@
     </actionOverrides>
     <actionOverrides>
         <actionName>View</actionName>
-        <content>CRM_Sales_Target__c</content>
+        <content>CRM_Sales_Target</content>
         <formFactor>Large</formFactor>
         <pageOrSobjectType>Sales_Target__c</pageOrSobjectType>
         <type>Flexipage</type>
     </actionOverrides>
     <actionOverrides>
         <actionName>View</actionName>
-        <content>CRM_Sales_Interaction__c</content>
+        <content>CRM_Sales_Interaction</content>
         <formFactor>Large</formFactor>
         <pageOrSobjectType>Sales_Interaction__c</pageOrSobjectType>
         <type>Flexipage</type>
