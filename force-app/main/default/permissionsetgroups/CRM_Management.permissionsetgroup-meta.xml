@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>CRM Management</label>
+    <permissionSets>CRM_Sales</permissionSets>
+    <permissionSets>CRM_Manager</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>
