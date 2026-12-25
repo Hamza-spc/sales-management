@@ -5,6 +5,7 @@ import STAGE from '@salesforce/schema/Opportunity.StageName';
 import USER from '@salesforce/user/Id';
 import { ShowToastEvent } from 'lightning/platformShowToastEvent';
 import pipeline from '@salesforce/apex/SalesDashboardController.pipeline';
+import { filterDeals, groupDeals } from './deals';
 
 export default class SalesPipelineBoard extends NavigationMixin(LightningElement) {
     @wire(getObjectInfo, { objectApiName: 'Opportunity' }) objectInfo;
@@ -39,22 +40,10 @@ export default class SalesPipelineBoard extends NavigationMixin(LightningElement
     get error() { return this.failure || this.stages.error || this.objectInfo.error; }
     get loading() { return this.busy || !this.stages.data; }
     get filtered() {
-        return this.rows.filter(r => (!this.mine || r.OwnerId === USER)
-            && (!this.high || r.Risk_Level__c === 'High')
-            && [r.Name, r.Account?.Name].join(' ').toLowerCase().includes(this.search));
+        return filterDeals(this.rows, this.search, this.high, this.mine ? USER : null);
     }
     get lanes() {
-        const groups = new Map((this.stages.data?.values || []).map(s =>
-            [s.value, { name: s.label, key: s.value, cards: [] }]));
-        for (const row of this.filtered) {
-            if (!groups.has(row.StageName)) {
-                groups.set(row.StageName, { name: row.StageName, key: row.StageName, cards: [] });
-            }
-            groups.get(row.StageName).cards.push({ ...row, account: row.Account?.Name,
-                editing: row.Id === this.editing, editLabel: 'Change stage for ' + row.Name,
-                badge: row.Risk_Level__c === 'High' ? 'slds-badge slds-theme_error' : 'slds-badge' });
-        }
-        return [...groups.values()];
+        return groupDeals(this.filtered, this.stages.data?.values || [], this.editing);
     }
     searchChanged(event) { this.search = event.target.value.trim().toLowerCase(); }
     ownerChanged(event) { this.mine = event.target.checked; }

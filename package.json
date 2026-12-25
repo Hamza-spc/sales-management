@@ -5,7 +5,7 @@
   "scripts": {
     "lint": "eslint force-app/main/default/lwc",
     "test": "sfdx-lwc-jest -- --runInBand",
-    "check": "node --test scripts/check.test.mjs",
+    "check": "node scripts/check.test.mjs",
     "deploy:dev": "node scripts/dev.mjs deploy",
     "seed": "node scripts/dev.mjs seed"
   },

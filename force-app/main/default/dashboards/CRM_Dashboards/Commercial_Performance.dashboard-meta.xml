@@ -10,13 +10,13 @@
             <colSpan>6</colSpan>
             <columnIndex>0</columnIndex>
             <dashboardComponent>
+                <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
                 <chartSummary>
                     <aggregate>Sum</aggregate>
                     <column>Opportunity.Amount</column>
                 </chartSummary>
                 <componentType>Funnel</componentType>
                 <header>Open sales funnel</header>
-                <isAutoSelectFromReport>false</isAutoSelectFromReport>
                 <report>CRM_Reports/Funnel</report>
                 <sortBy>RowLabelAscending</sortBy>
                 <useReportChart>false</useReportChart>
@@ -28,13 +28,13 @@
             <colSpan>6</colSpan>
             <columnIndex>6</columnIndex>
             <dashboardComponent>
+                <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
                 <chartSummary>
                     <aggregate>Sum</aggregate>
                     <column>Opportunity.Amount</column>
                 </chartSummary>
                 <componentType>Column</componentType>
                 <header>Won revenue by month</header>
-                <isAutoSelectFromReport>false</isAutoSelectFromReport>
                 <report>CRM_Reports/Revenue</report>
                 <sortBy>RowLabelAscending</sortBy>
                 <useReportChart>false</useReportChart>
@@ -46,12 +46,12 @@
             <colSpan>6</colSpan>
             <columnIndex>0</columnIndex>
             <dashboardComponent>
+                <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
                 <chartSummary>
-                    <aggregate>RowCount</aggregate>
+                    <column>RowCount</column>
                 </chartSummary>
                 <componentType>Bar</componentType>
                 <header>Deals by stage</header>
-                <isAutoSelectFromReport>false</isAutoSelectFromReport>
                 <report>CRM_Reports/Stages</report>
                 <sortBy>RowLabelAscending</sortBy>
                 <useReportChart>false</useReportChart>
@@ -63,12 +63,12 @@
             <colSpan>6</colSpan>
             <columnIndex>6</columnIndex>
             <dashboardComponent>
+                <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
                 <chartSummary>
-                    <aggregate>RowCount</aggregate>
+                    <column>RowCount</column>
                 </chartSummary>
                 <componentType>Donut</componentType>
                 <header>Lead qualification</header>
-                <isAutoSelectFromReport>false</isAutoSelectFromReport>
                 <report>CRM_Reports/Qualification</report>
                 <sortBy>RowLabelAscending</sortBy>
                 <useReportChart>false</useReportChart>
@@ -80,13 +80,13 @@
             <colSpan>6</colSpan>
             <columnIndex>0</columnIndex>
             <dashboardComponent>
+                <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
                 <chartSummary>
                     <aggregate>Average</aggregate>
                     <column>Opportunity.Win_Rate__c</column>
                 </chartSummary>
                 <componentType>Metric</componentType>
                 <header>Win rate</header>
-                <isAutoSelectFromReport>false</isAutoSelectFromReport>
                 <report>CRM_Reports/Wins</report>
                 <useReportChart>false</useReportChart>
             </dashboardComponent>
@@ -97,13 +97,13 @@
             <colSpan>6</colSpan>
             <columnIndex>6</columnIndex>
             <dashboardComponent>
+                <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
                 <chartSummary>
                     <aggregate>Sum</aggregate>
                     <column>Opportunity.Amount</column>
                 </chartSummary>
                 <componentType>Bar</componentType>
                 <header>Won revenue by rep</header>
-                <isAutoSelectFromReport>false</isAutoSelectFromReport>
                 <report>CRM_Reports/RepRevenue</report>
                 <sortBy>RowLabelAscending</sortBy>
                 <useReportChart>false</useReportChart>
@@ -115,13 +115,13 @@
             <colSpan>6</colSpan>
             <columnIndex>0</columnIndex>
             <dashboardComponent>
+                <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
                 <chartSummary>
                     <aggregate>Average</aggregate>
                     <column>Sales_Target__c.Achievement__c</column>
                 </chartSummary>
                 <componentType>Bar</componentType>
                 <header>Mean active target achievement</header>
-                <isAutoSelectFromReport>false</isAutoSelectFromReport>
                 <report>CRM_Reports/Targets</report>
                 <sortBy>RowLabelAscending</sortBy>
                 <useReportChart>false</useReportChart>
@@ -133,13 +133,13 @@
             <colSpan>6</colSpan>
             <columnIndex>6</columnIndex>
             <dashboardComponent>
+                <autoselectColumnsFromReport>false</autoselectColumnsFromReport>
                 <chartSummary>
                     <aggregate>Sum</aggregate>
                     <column>Opportunity.Amount</column>
                 </chartSummary>
                 <componentType>Bar</componentType>
                 <header>Top customers</header>
-                <isAutoSelectFromReport>false</isAutoSelectFromReport>
                 <maxValuesDisplayed>10</maxValuesDisplayed>
                 <report>CRM_Reports/Customers</report>
                 <sortBy>RowValueDescending</sortBy>

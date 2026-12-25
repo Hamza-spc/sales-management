@@ -1,0 +1,66 @@
+name: Salesforce CRM
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: npm install
+      - run: npm run check
+      - run: pwsh -NoProfile -File scripts/xml.ps1
+      - run: node scripts/manifest.mjs && git diff --exit-code manifest/package.xml
+      - run: npm run lint
+      - run: npm test
+      - run: npm install --global @salesforce/cli
+      - name: Check DX source conversion
+        run: sf project convert source --root-dir force-app --output-dir "$RUNNER_TEMP/converted"
+      - name: Salesforce Code Analyzer
+        run: |
+          sf plugins install code-analyzer
+          sf code-analyzer run --workspace force-app --rule-selector pmd:Recommended --severity-threshold 2
+  access:
+    runs-on: ubuntu-latest
+    outputs:
+      configured: ${{ steps.auth.outputs.configured }}
+    steps:
+      - id: auth
+        env:
+          AVAILABLE: ${{ secrets.SF_DEV_AUTH_URL != '' && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        run: |
+          echo "configured=$AVAILABLE" >> "$GITHUB_OUTPUT"
+          if [ "$AVAILABLE" != true ]; then
+            echo "::warning::Salesforce validation and Apex tests skipped. Requires a trusted push to main and SF_DEV_AUTH_URL."
+            echo "Salesforce org validation and Apex tests **skipped**." >> "$GITHUB_STEP_SUMMARY"
+          fi
+  validate-and-test:
+    needs: [access, source]
+    if: needs.access.outputs.configured == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --global @salesforce/cli
+      - name: Authenticate dedicated development org
+        env:
+          AUTH_URL: ${{ secrets.SF_DEV_AUTH_URL }}
+        run: printf '%s' "$AUTH_URL" | sf org login sfdx-url --sfdx-url-stdin --alias sales-crm
+      - name: Dry-run metadata deployment including RunLocalTests
+        run: node scripts/dev.mjs validate
+      - if: always()
+        run: sf org logout --target-org sales-crm --no-prompt
