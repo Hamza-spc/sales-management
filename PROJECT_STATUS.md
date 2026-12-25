@@ -1,10 +1,11 @@
 # CRM Intelligent delivery
 
-- [x] Inspect empty workspace and initialize DX sources for API 63
-- [ ] Model, Apex and Flow
-- [ ] Lightning app, security and analytics
-- [ ] Data, tests, CI and documentation
-- [ ] Verify in Developer Edition or scratch org
+- [x] Inspect environment and initialize DX sources for API 63
+- [x] Implement data model, Apex, record and screen Flows
+- [x] Add Lightning app, security and analytics metadata
+- [x] Write lab seed and Apex test suite
+- [ ] Complete LWC tests, offline checks, CI and documentation
+- [ ] Validate metadata, activate and test automation, collect coverage and capture real UI
 - [ ] Reconcile GitHub history and verify push
 
-Network proxy blocks GitHub and npm. Salesforce CLI unavailable. Main index read-only. Local milestone history uses .milestones.
+The network proxy blocks GitHub and npm. Salesforce CLI unavailable. Local milestone history uses .milestones because the workspace .git index is read-only.
