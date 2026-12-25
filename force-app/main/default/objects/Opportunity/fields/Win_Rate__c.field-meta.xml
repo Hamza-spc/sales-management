@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Win_Rate__c</fullName>
+    <formula>IF(IsClosed,IF(IsWon,1,0),NULL)</formula>
+    <formulaTreatBlanksAs>BlankAsBlank</formulaTreatBlanksAs>
+    <label>Win Rate</label>
+    <precision>16</precision>
+    <scale>2</scale>
+    <type>Percent</type>
+</CustomField>

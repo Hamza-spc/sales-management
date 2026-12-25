@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>Sales_Target__c</baseObject>
+    <category>other</category>
+    <deployed>true</deployed>
+    <description>CRM Intelligent Target attainment</description>
+    <label>CRM Target attainment</label>
+    <sections>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Name</field>
+            <table>Sales_Target__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Sales_Representative__c</field>
+            <table>Sales_Target__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Target_Amount__c</field>
+            <table>Sales_Target__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Period_Start__c</field>
+            <table>Sales_Target__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Period_End__c</field>
+            <table>Sales_Target__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Status__c</field>
+            <table>Sales_Target__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Won_Revenue__c</field>
+            <table>Sales_Target__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Snapshot_Date__c</field>
+            <table>Sales_Target__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Achievement__c</field>
+            <table>Sales_Target__c</table>
+        </columns>
+        <masterLabel>Target attainment</masterLabel>
+    </sections>
+</ReportType>
