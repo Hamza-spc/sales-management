@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Qualification_Details</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(Qualified__c, NOT(IsConverted), OR(ISBLANK(Estimated_Budget__c), ISBLANK(TEXT(Purchase_Timeframe__c)), ISPICKVAL(Purchase_Timeframe__c,"Unknown"), ISBLANK(Customer_Needs__c), ISBLANK(Qualification_Notes__c)))</errorConditionFormula>
+    <errorMessage>Enter the budget, customer needs, a known purchase timeframe and qualification notes before qualifying.</errorMessage>
+</ValidationRule>
