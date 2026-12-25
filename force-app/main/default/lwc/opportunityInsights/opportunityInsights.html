@@ -1,0 +1,16 @@
+<template>
+<lightning-card title="Opportunity insights" icon-name="standard:opportunity">
+    <lightning-button-icon slot="actions" icon-name="utility:refresh" alternative-text="Refresh" onclick={refresh}></lightning-button-icon>
+    <c-sales-state error={error} loading={loading}>
+        <lightning-record-form object-api-name="Opportunity" record-id={recordId}
+            fields={fields} columns="2" mode="readonly"></lightning-record-form>
+        <h3 class="slds-text-heading_small slds-m-top_medium">Products</h3>
+        <p lwc:if={products.length} class="slds-text-color_weak">Latest 100 line items</p>
+        <p lwc:else>No products added.</p>
+        <p for:each={products} for:item="line" key={line.id} class="slds-p-vertical_x-small">
+            {line.name} × {line.quantity} · <lightning-formatted-number value={line.total} format-style="currency" maximum-fraction-digits="0"></lightning-formatted-number>
+        </p>
+    </c-sales-state>
+</lightning-card>
+<c-commercial-activity-timeline record-id={recordId}></c-commercial-activity-timeline>
+</template>

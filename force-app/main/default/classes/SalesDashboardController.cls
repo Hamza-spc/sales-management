@@ -49,7 +49,7 @@ public with sharing class SalesDashboardController {
         };
     }
 
-    @AuraEnabled(cacheable=true)
+    @AuraEnabled
     public static List<Opportunity> pipeline(Id afterId) {
         if (afterId == null) {
             return [SELECT Id, Name, StageName, Amount, Probability, CloseDate, Risk_Level__c, OwnerId, Account.Name

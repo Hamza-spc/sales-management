@@ -1,0 +1,8 @@
+.filters { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.filters lightning-input:first-child { flex: 1 1 16rem; }
+.board { display: flex; gap: .75rem; overflow-x: auto; padding-bottom: 1rem; }
+section { flex: 1 0 16rem; padding: .65rem; border-radius: .65rem; background: #f1f5fa; border-top: 4px solid #0176d3; }
+h3 { color: #032d60; font-weight: 700; padding: .35rem; }
+article { margin-top: .65rem; padding: .8rem; border: 1px solid #d8e1ed; background: white; border-radius: .5rem; overflow-wrap: anywhere; }
+button { text-align: left; font-size: .96rem; font-weight: 600; }
+strong { display: block; margin-top: .7rem; color: #032d60; font-size: 1rem; }

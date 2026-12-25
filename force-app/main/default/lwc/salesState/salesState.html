@@ -1,0 +1,7 @@
+<template>
+<div class="slds-p-horizontal_medium slds-p-bottom_small slds-is-relative">
+    <p lwc:if={error} role="alert" class="slds-text-color_error">{message}</p>
+    <div lwc:elseif={loading} class="waiting"><lightning-spinner size="small" alternative-text="Loading records"></lightning-spinner></div>
+    <slot lwc:else></slot>
+</div>
+</template>

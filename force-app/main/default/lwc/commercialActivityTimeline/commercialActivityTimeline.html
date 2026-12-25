@@ -1,0 +1,17 @@
+<template>
+<lightning-card title="Activity and follow-ups" icon-name="standard:task">
+    <lightning-button-icon slot="actions" icon-name="utility:refresh" alternative-text="Refresh" onclick={refresh}></lightning-button-icon>
+    <c-sales-state error={error} loading={loading}>
+        <p lwc:if={entries.length} class="slds-text-color_weak">Open actions first · Up to 50 per source</p>
+        <p lwc:else>No activity recorded yet.</p>
+        <ol>
+            <li for:each={entries} for:item="item" key={item.id}>
+                <span lwc:if={item.open} class="slds-badge slds-theme_info">Open</span>
+                <strong> {item.title}</strong>
+                <p>{item.detail}</p>
+                <div class="slds-text-color_weak"><lightning-formatted-date-time value={item.date} time-zone="UTC"></lightning-formatted-date-time></div>
+            </li>
+        </ol>
+    </c-sales-state>
+</lightning-card>
+</template>

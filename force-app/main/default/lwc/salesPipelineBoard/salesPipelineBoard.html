@@ -1,0 +1,38 @@
+<template>
+<lightning-card title="Sales pipeline" icon-name="standard:opportunity">
+    <lightning-button-icon slot="actions" icon-name="utility:refresh" alternative-text="Refresh" onclick={refresh}></lightning-button-icon>
+    <c-sales-state error={error} loading={loading}>
+        <div class="filters">
+            <lightning-input type="search" label="Search loaded opportunities and accounts" onchange={searchChanged}></lightning-input>
+            <lightning-input type="checkbox" label="My deals" onchange={ownerChanged} checked={mine}></lightning-input>
+            <lightning-input type="checkbox" label="High risk" onchange={riskChanged} checked={high}></lightning-input>
+        </div>
+        <p aria-live="polite" class="slds-m-vertical_small">{filtered.length} matching · {rows.length} loaded</p>
+        <div class="board" role="region" aria-label="Opportunity stages" tabindex="0">
+            <section for:each={lanes} for:item="lane" key={lane.key}>
+                <h3>{lane.name} · {lane.cards.length}</h3>
+                <p lwc:if={lane.cards.length}></p>
+                <p lwc:else class="slds-text-color_weak">No deals</p>
+                <article for:each={lane.cards} for:item="deal" key={deal.Id}>
+                    <button class="slds-button slds-text-link" data-id={deal.Id} onclick={open}>{deal.Name}</button>
+                    <p>{deal.account}</p>
+                    <strong><lightning-formatted-number value={deal.Amount} format-style="currency" maximum-fraction-digits="0"></lightning-formatted-number> · {deal.Probability}%</strong>
+                    <p class="slds-m-vertical_x-small">Close · <lightning-formatted-date-time value={deal.CloseDate} time-zone="UTC"></lightning-formatted-date-time></p>
+                    <span class={deal.badge}>{deal.Risk_Level__c} risk</span>
+                    <lightning-record-edit-form lwc:if={deal.editing} record-id={deal.Id} object-api-name="Opportunity" onsuccess={saved}>
+                        <lightning-messages></lightning-messages>
+                        <lightning-input-field field-name="StageName"></lightning-input-field>
+                        <lightning-input-field field-name="Loss_Reason__c"></lightning-input-field>
+                        <lightning-button type="submit" variant="brand" label="Save"></lightning-button>
+                        <lightning-button onclick={cancel} label="Cancel"></lightning-button>
+                    </lightning-record-edit-form>
+                    <div lwc:else class="slds-m-top_small">
+                        <lightning-button label="Change stage" title={deal.editLabel} data-id={deal.Id} onclick={edit}></lightning-button>
+                    </div>
+                </article>
+            </section>
+        </div>
+        <lightning-button lwc:if={more} label="Load more" onclick={next}></lightning-button>
+    </c-sales-state>
+</lightning-card>
+</template>

@@ -1,0 +1,17 @@
+<template>
+<lightning-card title="Commercial overview" icon-name="standard:dashboard">
+    <lightning-button-icon slot="actions" icon-name="utility:refresh" alternative-text="Refresh" onclick={refresh}></lightning-button-icon>
+    <c-sales-state error={error} loading={loading}>
+        <dl class="metrics">
+            <div for:each={metrics} for:item="item" key={item.key}>
+                <dt>{item.label}</dt>
+                <dd>
+                    <span lwc:if={item.missing} title="No denominator">—</span>
+                    <lightning-formatted-number lwc:else value={item.value} format-style={item.format} maximum-fraction-digits="1"></lightning-formatted-number>
+                </dd>
+            </div>
+        </dl>
+        <p class="slds-text-color_weak slds-m-top_small">Visible records · All time except current goal · Expected revenue covers open deals</p>
+    </c-sales-state>
+</lightning-card>
+</template>

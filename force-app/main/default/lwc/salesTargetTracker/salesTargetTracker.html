@@ -1,0 +1,15 @@
+<template>
+<lightning-card title="Current sales targets" icon-name="standard:goals">
+    <lightning-button-icon slot="actions" icon-name="utility:refresh" alternative-text="Refresh" onclick={refresh}></lightning-button-icon>
+    <c-sales-state error={error} loading={loading}>
+        <p lwc:if={rows.length} class="slds-text-color_weak">Won revenue by close date</p>
+        <p lwc:else>No active target covers today.</p>
+        <article for:each={rows} for:item="row" key={row.id} class="slds-p-vertical_small slds-border_bottom">
+            <h3 class="slds-text-heading_small">{row.rep} · {row.percent}%</h3>
+            <p><lightning-formatted-date-time value={row.start} time-zone="UTC"></lightning-formatted-date-time> – <lightning-formatted-date-time value={row.end} time-zone="UTC"></lightning-formatted-date-time></p>
+            <lightning-progress-bar value={row.progress} size="large" class="slds-m-vertical_small"></lightning-progress-bar>
+            <p><lightning-formatted-number value={row.actual} format-style="currency" maximum-fraction-digits="0"></lightning-formatted-number> / <lightning-formatted-number value={row.goal} format-style="currency" maximum-fraction-digits="0"></lightning-formatted-number> · <lightning-formatted-number value={row.remaining} format-style="currency" maximum-fraction-digits="0"></lightning-formatted-number> remaining</p>
+        </article>
+    </c-sales-state>
+</lightning-card>
+</template>

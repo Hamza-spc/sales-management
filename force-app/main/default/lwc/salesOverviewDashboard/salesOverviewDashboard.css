@@ -1,0 +1,6 @@
+.metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; }
+.metrics div { background: #f3f7fd; color: #17365e; border-radius: .6rem; padding: 1rem; overflow-wrap: anywhere; }
+.metrics div:nth-child(-n+3) { background: #032d60; color: white; border-top: 4px solid #1b96ff; }
+dt { font-size: .82rem; letter-spacing: .02em; }
+dd { font-size: clamp(1.25rem, 2vw, 1.85rem); font-weight: 650; }
+@media (max-width: 40rem) { .metrics { grid-template-columns: 1fr; } }

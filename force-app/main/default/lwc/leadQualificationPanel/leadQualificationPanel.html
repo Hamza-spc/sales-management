@@ -1,0 +1,25 @@
+<template>
+<lightning-card title="Lead qualification" icon-name="standard:lead">
+    <lightning-button-icon slot="actions" icon-name="utility:refresh" alternative-text="Refresh" onclick={refresh}></lightning-button-icon>
+    <c-sales-state error={error} loading={loading}>
+        <h3 class="slds-text-heading_small">{info.name} · {info.company}</h3>
+        <p>{info.status} <span lwc:if={info.qualified} class="slds-badge">Qualified</span></p>
+        <div class="score">{info.level} · {info.score}/100</div>
+        <lightning-progress-bar value={info.score} size="large"></lightning-progress-bar>
+        <ul class="slds-m-vertical_small">
+            <li for:each={info.criteria} for:item="line" key={line}>{line}</li>
+        </ul>
+        <p class="slds-box slds-theme_shade">{info.advice}</p>
+        <p lwc:if={info.next} class="slds-m-top_small">Next follow-up · <lightning-formatted-date-time value={info.next} time-zone="UTC"></lightning-formatted-date-time></p>
+        <div lwc:if={guiding}>
+            <lightning-flow flow-api-name="CRM_Guided_Qualification" flow-input-variables={inputs} onstatuschange={statusChange}></lightning-flow>
+            <lightning-button label="Close guide" onclick={cancel}></lightning-button>
+        </div>
+        <div lwc:elseif={info.converted}>Converted</div>
+        <div lwc:else class="slds-m-top_medium">
+            <lightning-button label="Qualify" variant="brand" onclick={guide}></lightning-button>
+            <lightning-button label="Add follow-up" onclick={followUp} class="slds-m-left_small"></lightning-button>
+        </div>
+    </c-sales-state>
+</lightning-card>
+</template>
