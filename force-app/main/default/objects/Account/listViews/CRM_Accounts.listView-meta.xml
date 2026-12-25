@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CRM_Accounts</fullName>
+    <columns>ACCOUNT.NAME</columns>
+    <columns>ACCOUNT.PHONE</columns>
+    <columns>Customer_Status__c</columns>
+    <columns>Customer_Segment__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>CRM Accounts</label>
+</ListView>
