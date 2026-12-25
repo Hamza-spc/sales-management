@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>63.0</apiVersion>
+    <assignments>
+        <name>Assess_Risk</name>
+        <label>Assess Risk</label>
+        <locationX>176</locationX>
+        <locationY>230</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Risk_Level__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Risk</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Stage_Changed</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Stamp_Date</name>
+        <label>Stamp Date</label>
+        <locationX>176</locationX>
+        <locationY>490</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Last_Stage_Change__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <decisions>
+        <name>Stage_Changed</name>
+        <label>Stage Changed</label>
+        <locationX>176</locationX>
+        <locationY>360</locationY>
+        <defaultConnectorLabel>Otherwise</defaultConnectorLabel>
+        <rules>
+            <name>Stage_Changed_Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Changed</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Stamp_Date</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <description>Evaluate risk on each save and timestamp stage transitions.</description>
+    <formulas>
+        <name>Risk</name>
+        <dataType>String</dataType>
+        <expression>IF({!$Record.IsClosed}, "Low", IF(OR({!$Record.CloseDate} &lt; TODAY(), {!$Record.Discount_Percentage__c} &gt;= 25), "High", IF(OR({!$Record.CloseDate} &lt;= TODAY()+7, {!$Record.Discount_Percentage__c} &gt;= 10), "Medium", "Low")))</expression>
+    </formulas>
+    <formulas>
+        <name>Changed</name>
+        <dataType>Boolean</dataType>
+        <expression>OR(ISNEW(), ISCHANGED({!$Record.StageName}))</expression>
+    </formulas>
+    <interviewLabel>CRM Stage and risk {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>CRM Stage and risk</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Assess_Risk</targetReference>
+        </connector>
+        <object>Opportunity</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>
